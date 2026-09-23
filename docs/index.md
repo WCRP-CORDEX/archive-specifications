@@ -1,13 +1,14 @@
-# CORDEX-CMIP6 Archiving Specifications
+# CORDEX Archiving Specifications
 
-This site provides the archiving specifications for CORDEX-CMIP6 simulations.
+This site provides the archiving specifications for CORDEX-CMIP6 simulations and beyond.
 
-The specifications define the Data Reference Syntax (DRS) elements necessary for post-processing CORDEX-CMIP6 simulations and publishing them on the Earth System Grid Federation (ESGF).
+The specifications define the Data Reference Syntax (DRS) elements necessary for post-processing CORDEX simulations and publishing them on the Earth System Grid Federation (ESGF).
 This includes file and directory naming conventions, global attributes, and ESGF Search Facets Mapping.
 
 ## Documents
 
-- [Archiving Specifications for Dynamical Downscaling](CORDEX-CMIP6_archiving_specifications_DD.md)
+- [CORDEX-CMIP6 Archiving Specifications for Dynamical Downscaling](CORDEX-CMIP6_archiving_specifications_DD.md)
+- [CORDEX-CMIP7-AFT Archiving Specifications for Dynamical Downscaling](CORDEX-CMIP7-AFT_archiving_specifications_DD.md)
 
 ## Issues and Feedback
 

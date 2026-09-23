@@ -2,21 +2,26 @@
 pdf: true
 
 ---
-# CORDEX-CMIP6 Archiving Specifications for Dynamical Downscaling
+# CORDEX-CMIP7-AFT Archiving Specifications for Dynamical Downscaling
 
-11 Sep 2026
+!!! danger "Non-released draft"
+    This is a working document. Do not apply this protocol to any simulation
+    
+    This document is under open discussion in [https://github.com/WCRP-CORDEX/archive-specifications/issues](https://github.com/WCRP-CORDEX/archive-specifications/issues?q=is%3Aissue).
+    You can contribute there to the existing discussion topics or open a new one.
 
-DOI: [10.5281/zenodo.22711462](https://doi.org/10.5281/zenodo.22711462)
 
-Grigory Nikulin<sup>1</sup>, Lars Buntemeyer<sup>2</sup>, Jesús Fernández<sup>3</sup>, Seth McGinnis<sup>4</sup> and Jason P. Evans<sup>5</sup>
+XXX Oct 2026
 
- 1. Swedish Meteorological and Hydrological Institute (SMHI), Sweden
+DOI: [10.5281/zenodo.XXX](https://doi.org/10.5281/zenodo.XXX)
+
+Jesús Fernández<sup>1</sup>, Lars Buntemeyer<sup>2</sup>, Seth McGinnis<sup>3</sup>, ...
+
+ 1. Instituto de Física de Cantabria (IFCA), CSIC-Universidad de Cantabria, Spain
  2. Climate Service Center Germany (GERICS), Germany
- 3. Instituto de Física de Cantabria (IFCA), CSIC-Universidad de Cantabria, Spain
- 4. National Center for Atmospheric Research (NCAR), USA
- 5. Climate Change Research Centre, University of New South Wales (UNSW), Australia
-
-This document provides Data Reference Syntax (DRS) elements necessary for post-processing CORDEX-CMIP6 simulations and publishing them on the Earth System Grid Federation (ESGF).
+ 3. National Center for Atmospheric Research (NCAR), USA
+ 
+This document provides Data Reference Syntax (DRS) elements necessary for post-processing CORDEX-CMIP7-AFT simulations and publishing them on the Earth System Grid Federation (ESGF).
 The document includes file and directory naming conventions, global attributes and ESGF Search Facets Mapping.
 Known issues are collected at [https://github.com/WCRP-CORDEX/archive-specifications/issues](https://github.com/WCRP-CORDEX/archive-specifications/issues).
 Newer versions of this document may exist.
@@ -31,20 +36,20 @@ Note that most elements must have the same value as the mandatory NetCDF global 
 
 <a id="def-variable-id"></a>
 `variable_id` (CV) is the short name of the variable.
-The name is taken from the [CORDEX-CMIP6 Variable List](https://cordex.org/experiment-guidelines/cordex-cmip6/data-request) or [CORDEX-CMIP6 CMOR tables](https://github.com/WCRP-CORDEX/cordex-cmip6-cmor-tables/tree/main/Tables).
+The name is taken from the [CORDEX-CMIP7-AFT Variable List](https://cordex.org/experiment-guidelines/CORDEX-CMIP7-AFT/data-request) or [CORDEX-CMIP7-AFT CMOR tables](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cmor-tables/tree/main/Tables).
 
 <a id="def-domain-id"></a>
-`domain_id` (CV) is the name assigned to each of the CORDEX regions and includes a flag for resolution as listed in the [CORDEX-CMIP6 domain id CV](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_domain_id.json).   
+`domain_id` (CV) is the name assigned to each of the CORDEX regions and includes a flag for resolution as listed in the [CORDEX-CMIP7-AFT domain id CV](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv/blob/main/CORDEX-CMIP7-AFT_domain_id.json).   
 
 <a id="def-driving-source-id"></a>
 `driving_source_id` (CV) is an identifier of the driving data.
 The name consists of a model identifier.
 For reanalysis driven runs this is the name of the reanalysis data (ERA5).
-For runs driven by CMIP6 model data this is the associated CMIP6 source_id, which can be found in the [CORDEX-CMIP6 driving source id CV](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_driving_source_id.json).
+For runs driven by CMIP6 model data this is the associated CMIP6 source_id, which can be found in the [CORDEX-CMIP7-AFT driving source id CV](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv/blob/main/CORDEX-CMIP7-AFT_driving_source_id.json).
 
 <a id="def-driving-experiment-id"></a>
 `driving_experiment_id` (CV) is either "evaluation" for the ERA5-driven experiment, the value of the CMIP6 experiment_id from the ScenarioMIP activity, or "historical" for the historical experiment from CMIP.
-The values for driving_experiment_id can be found in the [CORDEX-CMIP6 driving experiment id CV](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_driving_experiment_id.json).
+The values for driving_experiment_id can be found in the [CORDEX-CMIP7-AFT driving experiment id CV](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv/blob/main/CORDEX-CMIP7-AFT_driving_experiment_id.json).
 
 <a id="def-driving-variant-label"></a>
 `driving_variant_label` (CV) identifies the ensemble member of the CMIP6 simulation that produced the forcing data.
@@ -55,12 +60,12 @@ For all invariant fields (frequency = fx, e.g. orog or sftlf), `driving_variant_
 <a id="def-institution-id"></a>
 `institution_id` (CV to register) is an identifier for the institution that is responsible for generating and providing CORDEX simulations.
 All CORDEX institutions must be registered to publish their simulations on ESGF.
-See instructions on [how to register an institution](https://github.com/WCRP-CORDEX/cordex-cmip6-cv) and the current state of the [CORDEX-CMIP6 institution id CV](https://wcrp-cordex.github.io/cordex-cmip6-cv/CORDEX-CMIP6_institution_id.html).
+See instructions on [how to register an institution](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv) and the current state of the [CORDEX-CMIP7-AFT institution id CV](https://wcrp-cordex.github.io/CORDEX-CMIP7-AFT-cv/CORDEX-CMIP7-AFT_institution_id.html).
 
 <a id="def-source-id"></a>
 `source_id` (CV to register) is an identifier (acronym) of the CORDEX RCM.
 All CORDEX RCMs must be registered to publish their simulations on ESGF.
-See instructions on [how to register a model](https://github.com/WCRP-CORDEX/cordex-cmip6-cv) and the current state of the [CORDEX-CMIP6 source id CV](https://wcrp-cordex.github.io/cordex-cmip6-cv/CORDEX-CMIP6_source_id.html).
+See instructions on [how to register a model](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv) and the current state of the [CORDEX-CMIP7-AFT source id CV](https://wcrp-cordex.github.io/CORDEX-CMIP7-AFT-cv/CORDEX-CMIP7-AFT_source_id.html).
 Different configurations of the same RCM such as different combinations of parameterization schemes or changes in parameters for existing schemes must be reflected in source_id by a free text suffix (e.g. RCM123, RCM123A for Africa or RCM123T for the tropics).
 RCM simulations with spectral nudging must use the "SN" suffix in source_id (e.g. RCM123-SN) while RCM simulations with Newtonian/dynamical nudging must use the "NN" suffix (e.g. RCM123-NN).
 
@@ -74,7 +79,7 @@ The version and realization parts are separated by a dash "-" (e.g. v1-r1, v1-r2
 The version part of this DRS element should not be confused with the ESGF-related DRS element version that has the form "vYYYYMMDD" and is only included in the ESGF directory structure (see [4. ESGF Directory Structure](#4-esgf-directory-structure)).
 
 <a id="def-frequency"></a>
-`frequency` (CV) is the output frequency indicator: 1hr - 1 hourly, 3hr - 3 hourly, 6hr - 6 hourly, day - daily, mon - monthly, and fx - invariant fields; see the [CORDEX-CMIP6 frequency CV](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_frequency.json).
+`frequency` (CV) is the output frequency indicator: 1hr - 1 hourly, 3hr - 3 hourly, 6hr - 6 hourly, day - daily, mon - monthly, and fx - invariant fields; see the [CORDEX-CMIP7-AFT frequency CV](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv/blob/main/CORDEX-CMIP7-AFT_frequency.json).
 
 <a id="def-start-time"></a>
 `StartTime` and `EndTime` (structured form) indicate the time span of the file content.
@@ -85,19 +90,19 @@ All time stamps refer to UTC.
 Constant fields (`frequency=fx`) do not have the `StartTime`-`EndTime` element in their file names.
 
 <a id="def-activity-id"></a>
-`activity_id` (CV) - an identifier of different CORDEX activities such as dynamical downscaling (DD) and empirical-statistical downscaling (ESD), see the [CORDEX-CMIP6 activity id CV](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_activity_id.json).
+`activity_id` (CV) - an identifier of different CORDEX activities such as dynamical downscaling (DD) and empirical-statistical downscaling (ESD), see the [CORDEX-CMIP7-AFT activity id CV](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv/blob/main/CORDEX-CMIP7-AFT_activity_id.json).
 Regarding the activity described in this document (dynamical downscaling on standard CORDEX domains at continental scale; CORDEX-Domain), "DD" is the only option.
-However, other values are possible for other activities under the CORDEX-CMIP6 project, such as Flagship Pilot Studies (FPS), which will provide their own archiving specifications.
+However, other values are possible for other activities under the CORDEX-CMIP7-AFT project, such as Flagship Pilot Studies (FPS), which will provide their own archiving specifications.
 `activity_id` can also be a space-separated list of activities if a simulation can belong to several of them.
 This is useful for faceted searches.
 In this case, the first entry in the list will be the only value used in the DRS path (see [Section 4](#4-esgf-directory-structure)).
 
 <a id="def-project-id"></a>
-`project_id` (CV) - project identifier ("CORDEX-CMIP6" is the only option)
+`project_id` (CV) - project identifier ("CORDEX-CMIP7-AFT" is the only option)
 
 ## 2. Global attributes
 
-**Table 1:** CORDEX-CMIP6 global attribute description (see examples in section [13.6](#136-global-attributes)) and comparison with CORDEX-CMIP5
+**Table 1:** CORDEX-CMIP7-AFT global attribute description (see examples in section [13.6](#136-global-attributes)) and comparison with CORDEX-CMIP5
 
 --8<-- "global_attributes.md"
 
@@ -114,13 +119,13 @@ Table 1 notes:
 
  2. The `version_realization_info` global attribute provides information on how  new reruns (e.g. v2, v3, etc.) and/or realizations (e.g. r2, r3, etc.) are generated; recommended if the `version_realization` is not v1-r1.
 
- 3. `tracking_id` must be of the form `<PID>/<uuid>` where PID is a Persistent Identifier (`hdl:21.14103` for CORDEX-CMIP6) and  uuid is a Universally Unique IDentifier e.g. `hdl:21.14103/187fcd6c-7cc6-11ee-9481-7824afb1963b`. The `tracking_id` should be unique for each CORDEX-CMIP6 file published in ESGF.  The `<uuid>` should be generated using the OSSP utility which supports a number of different DCE 1.1 variant UUID options.  For CORDEX-CMIP6, version 4 (random number based) is required.  Download the software from [OSSP uuid](http://www.ossp.org/pkg/lib/uuid/). (see note 15 in [CMIP6 DRS](https://goo.gl/v1drZl)).
+ 3. `tracking_id` must be of the form `<PID>/<uuid>` where PID is a Persistent Identifier (`hdl:21.14103` for CORDEX-CMIP7-AFT) and  uuid is a Universally Unique IDentifier e.g. `hdl:21.14103/187fcd6c-7cc6-11ee-9481-7824afb1963b`. The `tracking_id` should be unique for each CORDEX-CMIP7-AFT file published in ESGF.  The `<uuid>` should be generated using the OSSP utility which supports a number of different DCE 1.1 variant UUID options.  For CORDEX-CMIP7-AFT, version 4 (random number based) is required.  Download the software from [OSSP uuid](http://www.ossp.org/pkg/lib/uuid/). (see note 15 in [CMIP6 DRS](https://goo.gl/v1drZl)).
 
  4. <a id="title-note"></a>The `title` global attribute can be used to provide a short summary of the dataset in the file. There is no standard form used to record this information, but a suggestion is shown below. Variant labels would be optional, but useful to disambiguate in case of downscaling several ensemble members:
 ```python
    title = f"{institution_id} {source_id} downscaling of {driving_source_id} {driving_experiment_id} {driving_variant_label} for {project_id} {domain_id}"
-   title = "MyINST MyRCM-2-1 downscaling of MyGCM6-2 ssp370 for CORDEX-CMIP6 AFR-12"
-   title = "MyINST MyRCM-2-1 downscaling of MyGCM6-2 ssp370 r14i1p1f1 for CORDEX-CMIP6 AFR-12"
+   title = "MyINST MyRCM-2-1 downscaling of MyGCM6-2 ssp370 for CORDEX-CMIP7-AFT AFR-12"
+   title = "MyINST MyRCM-2-1 downscaling of MyGCM6-2 ssp370 r14i1p1f1 for CORDEX-CMIP7-AFT AFR-12"
 ```
 
 ## 3. File naming
@@ -152,10 +157,10 @@ This implies that `version` will not generally be the actual date that all files
 Examples:
 
 ```
-/CORDEX-CMIP6/DD/AFR-25/INST/ERA5/evaluation/r1i1p1f1/RCM123/v1-r1/mon/tas/v20240319
-/CORDEX-CMIP6/DD/AFR-25/INST/GCM/historical/r1i1p1f1/RCM123/v1-r1/mon/tas/v20240319
-/CORDEX-CMIP6/DD/AFR-25/INST/GCM/ssp370/r1i1p1f1/RCM123/v1-r1/mon/tas/v20240319
-/CORDEX-CMIP6/DD/AFR-25/INST/GCM/ssp370/r1i1p1f1/RCM123/v1-r1/fx/orog/v20240319
+/CORDEX-CMIP7-AFT/DD/AFR-25/INST/ERA5/evaluation/r1i1p1f1/RCM123/v1-r1/mon/tas/v20240319
+/CORDEX-CMIP7-AFT/DD/AFR-25/INST/GCM/historical/r1i1p1f1/RCM123/v1-r1/mon/tas/v20240319
+/CORDEX-CMIP7-AFT/DD/AFR-25/INST/GCM/ssp370/r1i1p1f1/RCM123/v1-r1/mon/tas/v20240319
+/CORDEX-CMIP7-AFT/DD/AFR-25/INST/GCM/ssp370/r1i1p1f1/RCM123/v1-r1/fx/orog/v20240319
 ```
 
 ## 5. File format
@@ -165,7 +170,7 @@ It is recommended that data should be compressed by using "deflate level" 1 and 
 Data files must conform to the [CF Conventions 1.11](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html).
 
 Each file may contain only one output field (target variable) from a single simulation.
-It must include a target variable with attributes defined in the [CORDEX-CMIP6 CMOR tables](https://github.com/WCRP-CORDEX/cordex-cmip6-cmor-tables/tree/main/Tables) and coordinate variables.
+It must include a target variable with attributes defined in the [CORDEX-CMIP7-AFT CMOR tables](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cmor-tables/tree/main/Tables) and coordinate variables.
 The entire time series of a target variable is to be distributed over several files as described in section [8 Time period for each data file](#8-time-period-for-each-data-file).
 
 All output fields must be single precision (type NC_FLOAT), while all coordinate variables (time and space) must be double precision (type NC_DOUBLE).
@@ -231,7 +236,7 @@ For models with native unstructured grids, it is up to the regional CORDEX commu
 
 The units of the time coordinate is `days since 1950-01-01`[^2] for all files.
 The earlier reference date `days since 1850-01-01` is also allowed if a RCM group downscales a longer period that includes the pre-1950 era.
-All time dependent variables must have an attribute `cell_methods` specifying the time aggregation, as provided in the [CORDEX-CMIP6 CMOR tables](https://github.com/WCRP-CORDEX/cordex-cmip6-cmor-tables/tree/main/Tables).
+All time dependent variables must have an attribute `cell_methods` specifying the time aggregation, as provided in the [CORDEX-CMIP7-AFT CMOR tables](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cmor-tables/tree/main/Tables).
 
 The time value of the instantaneous data is [0Z, 6Z, 12Z, 18Z], [0Z, 3Z, 6Z, 9Z, 12Z, 15Z, 18Z, 21Z], and [0Z, 1Z, 2Z, 3Z, ..., 20Z, 21Z, 22Z, 23Z]  of each day for the 6-, 3-, and 1-hourly data respectively.
 
@@ -269,26 +274,26 @@ For example, the ERA5-driven evaluation experiment for 1979-2021 with 1979 as a 
 ## 9. License
 
 All CORDEX modeling groups choose a license for their CMIP6-driven simulations depending on institutional and/or funding agency policies.
-This information is necessary to register a RCM in the [CORDEX-CMIP6 source id CV.](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_source_id.json) It is strongly recommended to use the Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) license, as is currently used in [CMIP6](https://pcmdi.llnl.gov/CMIP6/TermsOfUse/TermsOfUse6-2.html).
+This information is necessary to register a RCM in the [CORDEX-CMIP7-AFT source id CV.](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv/blob/main/CORDEX-CMIP7-AFT_source_id.json) It is strongly recommended to use the Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) license, as is currently used in [CMIP6](https://pcmdi.llnl.gov/CMIP6/TermsOfUse/TermsOfUse6-2.html).
 Note, that any kind of "non-commercial" license will significantly limit the use of the data in downstream climate mitigation and adaptation applications.
 
-The global attribute license has the only option "[https://cordex.org/data-access/cordex-cmip6-data/cordex-cmip6-terms-of-use](https://cordex.org/data-access/cordex-cmip6-data/cordex-cmip6-terms-of-use)" leading to the CORDEX-CMIP6 Terms of Use page.
+The global attribute license has the only option "[https://cordex.org/data-access/cordex-cmip6-data/cordex-cmip6-terms-of-use](https://cordex.org/data-access/cordex-cmip6-data/cordex-cmip6-terms-of-use)" leading to the CORDEX-CMIP7-AFT Terms of Use page.
 
 ## 10. Registration
 
-All institutions (modelling groups) that contribute or plan to contribute to CORDEX-CMIP6 must
+All institutions (modelling groups) that contribute or plan to contribute to CORDEX-CMIP7-AFT must
 
- 1. register their institution and model following the instructions on [how to register institutions and models](https://github.com/WCRP-CORDEX/cordex-cmip6-cv) and 
+ 1. register their institution and model following the instructions on [how to register institutions and models](https://github.com/WCRP-CORDEX/cordex-cmip7-aft-cv) and 
 
- 2. provide information about their planned simulations in the [CORDEX-CMIP6 downscaling plan](https://github.com/WCRP-CORDEX/simulation-status). 
+ 2. provide information about their planned simulations in the [CORDEX-CMIP7-AFT downscaling plan](https://github.com/WCRP-CORDEX/simulation-status). 
 
-The modelling groups will not be able to publish their CORDEX-CMIP6 simulations on ESGF without first registering their institution and model.
+The modelling groups will not be able to publish their CORDEX-CMIP7-AFT simulations on ESGF without first registering their institution and model.
 
 ## 11. ESGF Search Facets Mapping
 
-| ESGF Search Facet | CORDEX-CMIP6 DRS element or global attribute | Values |
+| ESGF Search Facet | CORDEX-CMIP7-AFT DRS element or global attribute | Values |
 | ----- | ----- | ----- |
-| Project | project_id | "CORDEX-CMIP6" is the only option (CV) |
+| Project | project_id | "CORDEX-CMIP7-AFT" is the only option (CV) |
 | Activity | activity_id | "DD" is the only option (CV) |
 | Product | product | "model-output" is the only option (CV) |
 | Domain ID | domain_id | AFR-25, EUR-12, AFR-25i, etc. (CV) |
@@ -308,11 +313,11 @@ In case of any questions or doubts please create an issue in [https://github.com
 
 ## Acknowledgments
 
-We thank all who provided their valuable comments and suggestions on the CORDEX-CMIP6 archiving specifications for dynamical downscaling.
+We thank all who provided their valuable comments and suggestions on the CORDEX-CMIP7-AFT archiving specifications for dynamical downscaling.
 
 ## 13. Examples
 
-The next sections show some formatting examples as NetCDF Common Data Language ([CDL](https://docs.unidata.ucar.edu/nug/2.0-draft/cdl.html)) snippets. Full examples can be found at [https://wcrp-cordex.github.io/cordex-cmip6-cmor-tables/cmor-examples.html](https://wcrp-cordex.github.io/cordex-cmip6-cmor-tables/cmor-examples.html).
+The next sections show some formatting examples as NetCDF Common Data Language ([CDL](https://docs.unidata.ucar.edu/nug/2.0-draft/cdl.html)) snippets. Full examples can be found at [https://wcrp-cordex.github.io/CORDEX-CMIP7-AFT-cmor-tables/cmor-examples.html](https://wcrp-cordex.github.io/CORDEX-CMIP7-AFT-cmor-tables/cmor-examples.html).
 
 ### 13.1 Rotated Pole Coordinate System
 
@@ -501,17 +506,17 @@ data:
   :driving_variant_label = "r1i1p1f1" ;
   :frequency = "mon" ;
   :grid = "Lambert conic conformal with 25 km grid spacing"
-  :history = "2026-09-07T13:08:51Z ;rewrote data to be consistent with CORDEX-CMIP6 for variable tas found in table mon."
+  :history = "2026-09-07T13:08:51Z ;rewrote data to be consistent with CORDEX-CMIP7-AFT for variable tas found in table mon."
   :institution = "Interdisciplinary Institute of Regional Climate Modeling" ;
   :institution_id = "IIRCM" ;
   :license = "https://cordex.org/data-access/cordex-cmip6-data/cordex-cmip6-terms-of-use" ;
   :mip_era = "CMIP6" ;
   :product = "model-output" ;
-  :project_id = "CORDEX-CMIP6" ;
+  :project_id = "CORDEX-CMIP7-AFT" ;
   :source = "Interdisciplinary Regional Climate Model version 1" ;
   :source_id = "InterRCM1" ;
   :source_type = "ARCM" ;
-  :title = "IIRCM InterRCM1 downscaling of ERA5 evaluation for CORDEX-CMIP6 AFR-25"
+  :title = "IIRCM InterRCM1 downscaling of ERA5 evaluation for CORDEX-CMIP7-AFT AFR-25"
   :tracking_id = "hdl:21.14103/187fcd6c-7cc6-11ee-9481-7824afb1963b" 
   :variable_id = "tas" ;
   :version_realization = "v1-r1" ;
@@ -521,10 +526,7 @@ data:
 
 | Version | Date | Comment |
 | :---: | :---- | :---- |
-| [v4](https://doi.org/10.5281/zenodo.22711462) | 2026-09-11 | <ul><li>Recommend `esgf-qa` orchestrator of QA/QC ([#51](https://github.com/WCRP-CORDEX/archive-specifications/issues/51)).<li>Link full examples of CMORized files ([#52](https://github.com/WCRP-CORDEX/archive-specifications/issues/52)).<li>Suggest building rule for CF `title` attribute ([#53](https://github.com/WCRP-CORDEX/archive-specifications/issues/53)).</ul> |
-| [v3](https://doi.org/10.5281/zenodo.20274448) | 2026-05-26 | <ul><li>First version official in mkdocs at https://wcrp-cordex.github.io/archive-specifications/CORDEX-CMIP6_archiving_specifications_DD.<li>Update user support target repository.<li>Fix inconsistency in `driving_experiment` attribute for the evaluation experiment ([#26](https://github.com/WCRP-CORDEX/archive-specifications/issues/26)).<li>Fix case in `long_name` of LCC projected coordinates ([#27](https://github.com/WCRP-CORDEX/archive-specifications/issues/27)).<li>Skip mandatory nature of `grid_mapping` in non-projected grids ([#29](https://github.com/WCRP-CORDEX/archive-specifications/issues/29)).<li>Add quality checker info and repacking recommendation ([#38](https://github.com/WCRP-CORDEX/archive-specifications/issues/38)).<li>Allow for different grids for different model components of the same simulation ([#40](https://github.com/WCRP-CORDEX/archive-specifications/issues/40)).<li>Allow for multiple `activity_id`s ([#45](https://github.com/WCRP-CORDEX/archive-specifications/issues/45)).<li>Some smaller updates and rewording([#30](https://github.com/WCRP-CORDEX/archive-specifications/issues/30) [#49](https://github.com/WCRP-CORDEX/archive-specifications/issues/49)).</ul> |
-| [v2](https://doi.org/10.5281/zenodo.15047096) | 2025-03-21 | <ul><li>Change of project_id (CORDEX to CORDEX-CMIP6) due to ESGF publication requirements ([#22](https://github.com/WCRP-CORDEX/archive-specifications/issues/22)) <li>`mip_era` is excluded from the ESGF directory structure and search facets mapping, must be presented as the global attribute only ([#24](https://github.com/WCRP-CORDEX/archive-specifications/issues/24)) <li>Fixed example for `creation_date` global attribute ([#19](https://github.com/WCRP-CORDEX/archive-specifications/issues/19)) <li>New example (13.5) illustrating scalar coordinate variables for height ([#18](https://github.com/WCRP-CORDEX/archive-specifications/issues/18)) <li>Specify time coordinate origin, but not specific formatting ([#5](https://github.com/WCRP-CORDEX/archive-specifications/issues/5)) <li>Allow grid mapping variable to match the grid_mapping_name ([#17](https://github.com/WCRP-CORDEX/archive-specifications/issues/17))</ul> |
-| [v1](https://doi.org/10.5281/zenodo.10961069) | 2024-04-10 | Initial release on April, 10th, 2024. |
+| [v1](https://doi.org/10.5281/zenodo.XXX) | 2026-10-XXX | Initial release on October XXXth, 2026. |
 
 [^1]:  The grid mapping variable is also allowed to be called after the CF standard grid_mapping_name used. This is the default hardcoded behaviour in the CMOR library as of version 3.9.0 (2024-08-28). Of course, the main variable corresponding grid_mapping attribute should then match this grid mapping variable name.
 

@@ -86,7 +86,8 @@ Constant fields (`frequency=fx`) do not have the `StartTime`-`EndTime` element i
 
 <a id="def-activity-id"></a>
 `activity_id` (CV) - an identifier of different CORDEX activities such as dynamical downscaling (DD) and empirical-statistical downscaling (ESD), see the [CORDEX-CMIP6 activity id CV](https://github.com/WCRP-CORDEX/cordex-cmip6-cv/blob/main/CORDEX-CMIP6_activity_id.json).
-Regarding the activity described in this document (dynamical downscaling on standard CORDEX domains at continental scale; CORDEX-Domain), "DD" is the only option.
+Regarding the activity described in this document (dynamical downscaling on standard CORDEX domains at continental scale; CORDEX-Domain), "DD" is the main option.
+Simulations employing dynamical bias adjustment should use the "DD-DBA" activity id.
 However, other values are possible for other activities under the CORDEX-CMIP6 project, such as Flagship Pilot Studies (FPS), which will provide their own archiving specifications.
 `activity_id` can also be a space-separated list of activities if a simulation can belong to several of them.
 This is useful for faceted searches.
@@ -289,7 +290,7 @@ The modelling groups will not be able to publish their CORDEX-CMIP6 simulations 
 | ESGF Search Facet | CORDEX-CMIP6 DRS element or global attribute | Values |
 | ----- | ----- | ----- |
 | Project | project_id | "CORDEX-CMIP6" is the only option (CV) |
-| Activity | activity_id | "DD" is the only option (CV) |
+| Activity | activity_id | "DD" or, in some rare cases, "DD-DBA" (CV) |
 | Product | product | "model-output" is the only option (CV) |
 | Domain ID | domain_id | AFR-25, EUR-12, AFR-25i, etc. (CV) |
 | Driving Source ID | driving_source_id | ERA5 or CMIP6 models (CV) |
